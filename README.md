@@ -2,7 +2,7 @@
 
 Jamie Coulombe / Ginger Jellygrump's portfolio, built with [Astro](https://astro.build).
 
-Live at https://jcoolu.github.io. Every push to `main` deploys it through GitHub Actions.
+Live at https://jcoolu.github.io. Every push to `master` deploys it through GitHub Actions.
 
 Needs Node 22 (`nvm use` picks it up from `.nvmrc`).
 
