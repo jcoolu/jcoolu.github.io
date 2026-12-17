@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ginger from '../assets/ginger.jpeg';
+import { screens } from '../data/creaphur.js';
+import { projects } from '../data/projects.js';
+
+const picks = ['2D character', 'Campus map', '3D character development'].map((t) => projects.find((p) => p.title === t));
+---
+<Base description="The portfolio of Jamie Coulombe, also known as Ginger Jellygrump: software engineer and maker of the Creaphur app.">
+  <section class="hero">
+    <div class="wrap">
+      <div class="words">
+        <h1>Welcome to Ginger Jellygrump's Den</h1>
+        <p class="lead">I'm Jamie Coulombe, a software engineer. Ginger is my developer and fursona name.</p>
+        <div class="actions">
+          <a class="btn main" href="/creaphur">Meet Creaphur</a>
+          <a class="btn" href="/about">About me</a>
+        </div>
+      </div>
+      <Image class="ginger" src={ginger} alt="Ginger Jellygrump, a purple dragon with big ears, orange hair and a pink sweater" width={800} loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section wrap name">
+    <h2>Why Ginger Jellygrump?</h2>
+    <p class="lead">I came up with it out of my love for the game Toontown. The name stuck with me through AP Computer Science in high school, my college years, and now my career as a software engineer.</p>
+  </section>
+
+  <section class="section creaphur-band">
+    <div class="wrap split">
+      <div class="stack">
+        <h2>Every craft has a story</h2>
+        <p class="lead">Creaphur is my app for crafters. Track materials, time and expenses, then turn your projects into stories.</p>
+        <div class="actions"><a class="btn" href="/creaphur">Learn more about Creaphur</a></div>
+      </div>
+      <div class="shots">
+        {[screens[1], screens[2]].map((s) => <Image src={s.src} alt={s.alt} width={450} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="row">
+      <h2>Work I made in college</h2>
+      <a class="btn" href="/my-college-work">View all projects</a>
+    </div>
+    <ul class="picks">
+      {picks.map((p) => (
+        <li>
+          <div class="frame"><Image src={p.src} alt={p.alt} width={700} /></div>
+          <h3>{p.title}</h3>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section touch">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <a class="btn main" href="/contact">Contact me</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* The yellow matches Ginger's drawing, so the figure stands on the page itself. */
+  .hero { background: var(--yellow); border-bottom: var(--line); }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem 2rem; align-items: end; }
+  .words { align-self: center; padding-block: 2rem 3.5rem; }
+  .words .lead { margin-top: 1.4rem; max-width: 38ch; }
+  .ginger { width: 100%; max-height: 76vh; object-fit: contain; object-position: bottom; }
+  .name { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.2rem 3rem; align-items: start; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .shots img { border-radius: 20px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  .picks { list-style: none; padding: 0; margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+  .picks img { aspect-ratio: 8 / 5; object-fit: cover; }
+  .picks h3 { margin-top: 0.9rem; }
+  .touch { background: var(--mint); padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .touch .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
+  @media (max-width: 780px) {
+    .hero .wrap, .name { grid-template-columns: minmax(0, 1fr); }
+    .words { padding-block: 1.5rem 0; }
+    .picks { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

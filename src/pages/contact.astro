@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { email } from '../data/site.js';
+---
+<Base title="Contact" description="Get in touch with Jamie Coulombe, also known as Ginger Jellygrump.">
+  <section class="page-title">
+    <div class="wrap">
+      <h1>Get in touch</h1>
+      <p class="lead">Fill out the form with your name and why you're contacting me. If you'd like to be contacted by phone, add your number.</p>
+    </div>
+  </section>
+
+  <div class="wrap section">
+    <form id="contact" data-email={email}>
+      <label>First name <input name="first" autocomplete="given-name" required /></label>
+      <label>Last name <input name="last" autocomplete="family-name" required /></label>
+      <label class="full">Phone number (optional) <input name="phone" type="tel" autocomplete="tel" /></label>
+      <label class="full">Comment <textarea name="comment" rows="6" required></textarea></label>
+      <div class="full">
+        <button class="btn main" type="submit">Write the email</button>
+        <p class="note">This opens a message to me in your email app, ready to send. Or write to <a href={`mailto:${email}`}>{email}</a>.</p>
+      </div>
+    </form>
+  </div>
+</Base>
+
+<script>
+  // Static site, no server: the form drafts an email in the visitor's own mail app.
+  const form = document.querySelector<HTMLFormElement>('#contact')!;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const get = (key: string) => String(data.get(key) ?? '').trim();
+    const sender = `${get('first')} ${get('last')}`;
+    const body = [get('comment'), '', sender, get('phone') ? `Phone: ${get('phone')}` : '']
+      .join('\r\n')
+      .trim();
+    const subject = `Portfolio message from ${sender}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<style>
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; max-width: 44rem; }
+  .full { grid-column: 1 / -1; }
+  label { font-weight: 700; }
+  input, textarea { display: block; width: 100%; margin-top: 0.4rem; padding: 0.75rem 0.9rem; font: 400 1rem/1.5 var(--body); color: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 12px; }
+  textarea { resize: vertical; }
+  .note { margin-top: 1rem; color: var(--ink-soft); }
+  @media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
+</style>

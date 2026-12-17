@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/grandstander';
+import '@fontsource-variable/nunito-sans';
+import '../styles/global.css';
+import { name, email, nav } from '../data/site.js';
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$|\/$/g, '') || '/';
+const fullTitle = title ? `${title} | ${name}` : name;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#f8fe9c" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{name}</a>
+        <nav aria-label="Main">
+          {nav.map(({ href, label }) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© {new Date().getFullYear()} Jamie Coulombe</p>
+        <p><a href={`mailto:${email}`}>{email}</a></p>
+        <p><a href="/privacy-policy">Creaphur privacy policy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

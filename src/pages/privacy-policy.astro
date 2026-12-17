@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { email } from '../data/site.js';
+---
+<Base title="Creaphur privacy policy" description="What data Creaphur stores, what leaves your device and why, and how you stay in control.">
+  <section class="page-title"><div class="wrap"><h1>Creaphur's privacy policy</h1></div></section>
+  <div class="wrap section policy">
+    <p class="date">Last Updated: October 19, 2026</p>
+    <p>Welcome to Creaphur! Your privacy is important to us. This Privacy Policy explains what data Creaphur stores, what (little) leaves your device and why, and how you stay in control.</p>
+    <h2>1. Data Stored on Your Device</h2>
+    <p>Everything you create in Creaphur is stored locally on your device. We do not have an account system, and we cannot see your projects. This includes:</p>
+    <ul>
+      <li>Your profile (name, optional photo and hourly rate)</li>
+      <li>Projects, materials, expenses and time entries, including session notes</li>
+      <li>Project stories: your written answers, your own story sections and your chosen PDF theme</li>
+      <li>Photos you add from your photo library or take with your camera, along with their captions</li>
+      <li>App settings, such as your theme, whether you have finished onboarding, your crash report choice and the start time of a running work-session timer</li>
+    </ul>
+    <p>Your project data is kept in a local database (SQLite), and your photos are kept in the app's private storage folder.</p>
+    <h2>2. What Leaves Your Device</h2>
+    <p>Creaphur does not sell your data, show ads, or use analytics or tracking. Data only leaves your device in the situations below.</p>
+    <p><strong>Crash reports (only if you opt in).</strong> If you turn on crash reports, Creaphur can send an automatic crash report to Sentry, our error-monitoring provider, so we can find and fix the problem. A crash report contains technical details only: the error message and where in the code it happened, your device model and operating-system version, the app version, and the names of the screens you visited just before the error. Crash reports never include your photos, screenshots, project names, story text or other project data. Creaphur is set up not to send your IP address or other personal identifiers with them, and our Sentry account is set not to store IP addresses. Crash reports are off by default: nothing is sent unless you turn on Settings &gt; Help &amp; Feedback &gt; Send crash reports, and you can turn it off again at any time.</p>
+    <p><strong>Bug reports (only when you send one).</strong> If you use Report a Bug, the message you write is sent to us through Sentry. Your name and email address are optional; include them only if you'd like us to reply. Bug reports never include a screenshot.</p>
+    <p><strong>Voice typing (only when you use it).</strong> When you tap the microphone to speak your story instead of typing it, your speech is turned into text by your device's built-in speech recognition service: Apple on iPhone, iPad and Mac, or your device's speech service on Android, often provided by Google. Depending on your device and settings, that service may process your voice on its own servers. This is handled under Apple's or Google's privacy policies. Creaphur only listens while the microphone is on, and never records or stores your audio.</p>
+    <p><strong>Sharing and links.</strong> Story PDFs, gift tags, social media images, captions and backup files are only shared when you choose to, through your device's share sheet, and they go wherever you send them. Links in the app, such as our website, Ko-fi and the Privacy Policy, open in your web browser and are covered by those websites' own privacy policies.</p>
+    <h2>3. Permissions Used</h2>
+    <p>Creaphur only asks for a permission when you use the feature that needs it:</p>
+    <ul>
+      <li>Camera: to take photos for your projects, time entries and stories</li>
+      <li>Photo library / storage: to choose photos, and to import or export backups and save PDFs</li>
+      <li>Microphone and speech recognition: for voice typing in the story editor</li>
+    </ul>
+    <p>If you decline a permission, you can still use the rest of Creaphur. Only the feature that needs that permission won't be available. You can change these permissions at any time in your device settings.</p>
+    <h2>4. Third-Party Services</h2>
+    <ul>
+      <li>Sentry (Functional Software, Inc.) receives crash reports and bug reports, as described in section 2. See <a href="https://sentry.io/privacy/">sentry.io/privacy</a>.</li>
+      <li>Apple or Google speech recognition is only used when you use voice typing.</li>
+    </ul>
+    <p>Creaphur does not use third-party analytics, advertising or cloud storage for your projects.</p>
+    <h2>5. Your Control Over Your Data</h2>
+    <p>Because your data lives on your device, you are in control. You can:</p>
+    <ul>
+      <li>Back up everything: Export All Save Data in Settings creates a .zip backup of all your data, including your stories and photos. You choose where to save or send it.</li>
+      <li>Restore a backup: import a backup to replace your data (Overwrite Save Data) or merge it with your current data (Append Save Data). Older CSV backups can still be imported.</li>
+      <li>Share your stories as a PDF, gift version, gift tags, social media image or caption.</li>
+      <li>Edit or delete any project, entry, photo or story in the app, or erase everything with Delete All Save Data in Settings.</li>
+      <li>Ask us to delete what you've sent us: email <a href={`mailto:${email}`}>{email}</a> and we will delete your bug reports, including any name and email address you included. Crash reports are not linked to you, so we can only find and delete one if you tell us roughly when it happened, for example by mentioning it in your bug report.</li>
+      <li>Choose whether to send crash reports in Settings. They are off unless you turn them on.</li>
+      <li>Uninstall the app to remove all of its data from your device.</li>
+    </ul>
+    <h2>6. Security</h2>
+    <p>Your projects never leave your device unless you share or export them. Backup files and shared PDFs are not encrypted, so keep them somewhere safe, especially if they contain personal details or photos. Protecting your device, for example with a passcode, is your responsibility.</p>
+    <h2>7. Children's Privacy</h2>
+    <p>Creaphur is not intended for users under the age of 16. Users must be 16 years or older to use this app.</p>
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we will change the "Last Updated" date above and post the new version on our website, which is linked from the About page in the app. Continuing to use Creaphur after an update means you accept the updated policy.</p>
+    <h2>9. Contact Information</h2>
+    <p>If you have any questions or feedback about this Privacy Policy, feel free to contact:</p>
+    <p>Ginger Jellygrump (Jamie Coulombe) – Email: <a href={`mailto:${email}`}>{email}</a></p>
+    <p>By using Creaphur, you agree to this Privacy Policy.</p>
+    <p>Thank you for using Creaphur to bring your projects to life!</p>
+  </div>
+</Base>
+
+<style>
+  .policy > * { max-width: 46rem; }
+  .policy h2 { font-size: 1.6rem; margin: 2.8rem 0 0.9rem; }
+  .policy p + p, .policy ul + p { margin-top: 1rem; }
+  .policy ul { padding-left: 1.2rem; margin: 0.8rem 0 0; }
+  .policy li { margin-top: 0.35rem; }
+  .date { color: var(--ink-soft); }
+</style>

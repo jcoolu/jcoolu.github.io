@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import jamie from '../assets/jamie.png';
+
+const skills = {
+  Languages: ['Flutter / Dart', 'NodeJS', 'PHP', 'Java', 'JavaScript', 'Python', 'R', 'Processing.js'],
+  Frameworks: ['Flutter', 'ReactJS', 'VueJS'],
+  Databases: ['MongoDB', 'SQL', 'MySQL', 'SQLite'],
+  Other: ['Agile and Kanban methodologies', 'API creation and integration', 'Blender', 'ClickUp', 'Trello', 'HubSpot', 'SendGrid', 'Back4App', 'Lucidchart', 'Mockflow', 'Jira', 'TablePlus', 'ConfigCat'],
+};
+const awards = [
+  'Walker & Faulkner STEM Award, Technology, 2017',
+  'Mathematics Team, Treasurer, 2017',
+  'Academy of Information Technology & Game Design Certificate, Woonsocket Area Career & Technical Center',
+];
+---
+<Base title="About" description="Jamie Coulombe is a software developer with a Computer Science degree from Rhode Island College.">
+  <section class="page-title">
+    <div class="wrap intro">
+      <div>
+        <h1>Hi! My name is Jamie Coulombe.</h1>
+        <p class="lead">I graduated from Rhode Island College in 2021 with a Bachelor of Science in Computer Science and a minor in Mathematics.</p>
+      </div>
+      <div class="frame"><Image src={jamie} alt="Jamie Coulombe, smiling, with long red hair" width={411} loading="eager" /></div>
+    </div>
+  </section>
+
+  <div class="wrap section resume">
+    <section>
+      <h2>What I do</h2>
+      <p class="lead">Client-facing, detail-oriented and innovative software developer with 3 years of hands-on professional experience in designing, developing and optimizing user-centric applications. Proficient in NodeJS, Java, JavaScript, PHP, Python, R and Dart, with a proven track record of collaborating with cross-functional teams to drive project success and achieve technical excellence.</p>
+      <p>Seeking to leverage my expertise in a forward-thinking software development role, where I can contribute to creating cutting-edge solutions and further enhance my skill set.</p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl>
+        {Object.entries(skills).map(([group, items]) => (
+          <div><dt>{group}</dt><dd>{items.join(', ')}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <p><strong>Rhode Island College</strong>, 2017–2021<br />Bachelor of Science, Computer Science</p>
+    </section>
+
+    <section>
+      <h2>Awards</h2>
+      <ul>{awards.map((a) => <li>{a}</li>)}</ul>
+    </section>
+
+    <div class="actions">
+      <a class="btn main" href="/my-college-work">View my college work</a>
+      <a class="btn" href="/creaphur">Learn about my app, Creaphur</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1fr minmax(0, 270px); gap: 2rem 4rem; align-items: center; }
+  .resume section { display: grid; grid-template-columns: 1fr 2.2fr; gap: 1rem 3rem; padding-block: 2.2rem; border-bottom: 1.5px solid var(--lilac); }
+  .resume section:first-child { padding-top: 0; }
+  .resume section > :not(h2) { grid-column: 2; }
+  .resume h2 { font-size: 1.75rem; grid-row: 1; }
+  dl, ul { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 0.2rem 1rem; padding-block: 0.4rem; }
+  dt { font-weight: 750; }
+  dd { margin: 0; }
+  ul { padding-left: 1.1rem; }
+  @media (max-width: 780px) {
+    .intro, .resume section, dl > div { grid-template-columns: minmax(0, 1fr); }
+    .resume section > :not(h2) { grid-column: 1; }
+    .intro .frame { max-width: 220px; }
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import logo from '../assets/creaphur-logo.png';
+import { screens } from '../data/creaphur.js';
+import { email } from '../data/site.js';
+---
+<Base title="Creaphur" description="Creaphur is a project management app for crafters. Track materials, time and expenses, and turn your projects into stories.">
+  <section class="creaphur-band top">
+    <div class="wrap">
+      <div>
+        <h1>Meet Creaphur</h1>
+        <p class="lead">Track materials, time, expenses, and turn your projects into stories.</p>
+      </div>
+      <Image class="logo" src={logo} alt="Creaphur logo: Ginger's tail curls into a letter C" width={391} loading="eager" />
+    </div>
+  </section>
+
+  <section class="section" aria-label="Screenshots">
+    <ul class="screens" tabindex="0">
+      {screens.map((s) => <li><Image src={s.src} alt={s.alt} width={450} loading="eager" /></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap about">
+    <h2>What is Creaphur?</h2>
+    <div class="stack">
+      <p class="lead">Creaphur is a dynamic project management app that transforms each project into a story. Create your own story to showcase all the time, effort and materials you put into your projects.</p>
+      <p>Easily log materials, track time, manage expenses and monitor progress, all in one place. Stay tuned for new features in upcoming updates.</p>
+      <p>For support or feedback, email me at <a href={`mailto:${email}`}>{email}</a>. You can also read <a href="/privacy-policy">Creaphur's privacy policy</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .top .lead { margin-top: 1rem; }
+  .logo { width: clamp(110px, 22vw, 240px); border-radius: 24px; border: var(--line); }
+  .screens { list-style: none; margin: 0; display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 max(1.25rem, (100vw - 70rem) / 2) 1.2rem; scroll-padding-inline: max(1.25rem, (100vw - 70rem) / 2); }
+  .screens li { flex: 0 0 min(300px, 72vw); scroll-snap-align: start; }
+  .screens img { border-radius: 22px; width: 100%; }
+  .about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.2rem 3rem; padding-bottom: var(--gap); }
+  @media (max-width: 780px) { .about { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .top .wrap { flex-direction: column-reverse; align-items: flex-start; } }
+</style>

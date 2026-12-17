@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects.js';
+---
+<Base title="My college work" description="Apps, games and character art Jamie Coulombe made in college.">
+  <section class="page-title"><div class="wrap"><h1>My college work</h1></div></section>
+
+  <div class="wrap section">
+    <section class="video">
+      <div class="frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/bhoyvtPc60M" title="Video: Meet the CalcUs" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div>
+        <h2>Meet the CalcUs</h2>
+        <p>A video tour of CalcUs, my calculator app.</p>
+      </div>
+    </section>
+
+    <ul class="projects">
+      {projects.map((p) => (
+        <li class:list={{ wide: p.wide }}>
+          <div class="frame"><Image src={p.src} alt={p.alt} width={Math.min(p.src.width, 1100)} /></div>
+          <h2>{p.title}</h2>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <a class="btn main" href="/contact">Contact me</a>
+  </div>
+</Base>
+
+<style>
+  .video { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.2rem 2.4rem; align-items: center; }
+  iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .video p { margin-top: 0.8rem; }
+  .projects { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 5rem) 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3rem 1.8rem; }
+  .projects li { grid-column: span 2; }
+  .projects li.wide { grid-column: span 3; }
+  .projects li.wide:nth-child(3) { grid-column: span 6; }
+  .projects li:not(.wide) .frame { background: var(--lilac); }
+  .projects li:not(.wide) img { aspect-ratio: 4 / 5; object-fit: contain; padding: 1rem; }
+  .projects li.wide:not(:nth-child(3)) img { aspect-ratio: 16 / 10; object-fit: contain; }
+  .projects h2 { font-size: 1.4rem; margin-top: 1rem; }
+  .projects p { margin-top: 0.3rem; color: var(--ink-soft); }
+  @media (max-width: 780px) {
+    .video { grid-template-columns: minmax(0, 1fr); }
+    .projects li.wide, .projects li { grid-column: 1 / -1 !important; }
+  }
+</style>
